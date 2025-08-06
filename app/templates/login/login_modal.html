@@ -1,0 +1,74 @@
+<div
+  class="modal fade"
+  id="loginModal"
+  tabindex="-1"
+  aria-labelledby="loginModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">로그인</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="login-username" class="form-label">사용자 이름</label>
+            <input
+              type="text"
+              class="form-control"
+              id="login-username"
+              name="username"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="login-password" class="form-label">비밀번호</label>
+            <input
+              type="password"
+              class="form-control"
+              id="login-password"
+              name="password"
+              required
+            />
+          </div>
+          <button type="button" class="btn btn-primary w-100" onclick="login()">
+            로그인
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  async function login() {
+    const username = document.getElementById("login-username").value;
+    const password = document.getElementById("login-password").value;
+    try {
+      const response = await fetch("/member/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      if (response.ok) {
+        alert(`${username}님! 환영합니다.`);
+        window.location.href = "/"; // 로그아웃 후 메인 페이지로 이동
+      } else {
+        alert("로그인 실패! 아이디와 비밀번호를 확인하세요.");
+      }
+    } catch (error) {
+      console.error("로그인 요청 중 오류 발생:", error);
+      alert("로그인 요청 중 오류가 발생했습니다.");
+    }
+  }
+</script>
